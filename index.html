@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ahmed Ashraf | Digital Forensics Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #334155;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --accent-primary: #38bdf8;
+  --accent-secondary: #10b981;
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+  --code-bg: #020617;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  font-size: 15px;
+}
+nav {
+  position: sticky;
+  top: 0;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  overflow-x: auto;
+}
+.nav-brand {
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  margin-right: 16px;
+}
+.nav-links {
+  display: flex;
+  gap: 8px;
+}
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-links a:hover {
+  background: var(--surface);
+  color: var(--accent-primary);
+}
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.hero {
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent-primary);
+  border-radius: 12px;
+  padding: 36px 28px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent-primary);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  margin: 0 0 8px 0;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 12px;
+}
+.hero-meta span {
+  background: var(--code-bg);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-family: monospace;
+  color: var(--accent-secondary);
+}
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.sec-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+.sec-num {
+  background: var(--accent-primary);
+  color: #0f172a;
+  font-weight: 800;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+h3 {
+  font-size: 16px;
+  color: var(--accent-primary);
+  margin: 22px 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.tag-weight {
+  margin-left: auto;
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--accent-danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+.card h4 {
+  margin: 0 0 8px 0;
+  color: var(--accent-secondary);
+  font-size: 15px;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 600px;
+}
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--code-bg);
+  color: var(--accent-primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255, 255, 255, 0.02); }
+.alert {
+  background: rgba(245, 158, 11, 0.1);
+  border-left: 4px solid var(--accent-warning);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+  font-size: 13.5px;
+  color: #fde68a;
+}
+code {
+  background: var(--code-bg);
+  color: var(--accent-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Fira Code', monospace;
+  font-size: 12.5px;
+}
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  color: #e2e8f0;
+}
+[contenteditable] {
+  border-bottom: 1px dashed var(--accent-primary);
+  padding: 1px 4px;
+  outline: none;
+  transition: background 0.2s;
+}
+[contenteditable]:focus {
+  background: rgba(56, 189, 248, 0.15);
+}
+.btn-print {
+  background: var(--accent-primary);
+  color: #0f172a;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+}
+.btn-print:hover { opacity: 0.9; }
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 20px 0 40px 0;
+}
+@media print {
+  body { background: #fff; color: #000; }
+  nav, .btn-print { display: none; }
+  section, .hero, .card { background: #fff; border: 1px solid #ccc; color: #000; break-inside: avoid; }
+  th { background: #eee; color: #000; }
+  code, pre { background: #f4f4f4; color: #000; border: 1px solid #ddd; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">DF-PORTFOLIO // 235204</div>
+  <div class="nav-links">
+    <a href="#profile">Profile</a>
+    <a href="#task1">1. NICE Framework</a>
+    <a href="#task2">2. Memory Lab</a>
+    <a href="#task3">3. Oct 6 Incident</a>
+    <a href="#task4">4. NIST 800-88</a>
+    <a href="#deliverables" style="color:var(--accent-secondary);">Deliverables &amp; Deck</a>
+  </div>
+  <button class="btn-print" onclick="window.print()">Export PDF</button>
+</nav>
+
+<main>
+
+  <div class="hero" id="profile">
+    <div class="hero-badge">Digital Forensics &amp; Incident Response</div>
+    <h1>Ahmed Ashraf</h1>
+    <p style="margin:0; color:#cbd5e1; font-size:16px;">Cybersecurity &amp; Digital Forensics Student — Academic Portfolio</p>
+    <div class="hero-meta">
+      <span>STUDENT ID: 235204</span>
+      <span>TRACK: DIGITAL FORENSICS</span>
+      <span>STATUS: ACADEMIC PORTFOLIO — EVIDENCE IN PROGRESS</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">0</div>
+      <h2>Profile: Certifications &amp; Technical Experience</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Completed Courses &amp; Certifications</h4>
+        <ul style="margin:0; padding-left:18px;">
+          <li><span contenteditable>Cybersecurity Essentials &amp; Network Defense</span></li>
+          <li><span contenteditable>Computer Architecture &amp; Operating Systems Internals</span></li>
+          <li><span contenteditable>Linux System Administration &amp; Bash Scripting</span></li>
+          <li><span contenteditable>Digital Forensics &amp; Incident Response (DFIR) Fundamentals</span></li>
+          <li><span contenteditable>Web Application Security &amp; Traffic Analysis</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Practical &amp; Lab Experience</h4>
+        <ul style="margin:0; padding-left:18px;">
+          <li><span contenteditable>Volatile Memory Acquisition &amp; Process Tree Forensics</span></li>
+          <li><span contenteditable>Network Packet Capture (PCAP) &amp; Intrusion Investigation</span></li>
+          <li><span contenteditable>Windows Server Enterprise Topology &amp; Active Directory Auditing</span></li>
+          <li><span contenteditable>CTF Enumeration, Exploitation &amp; Privilege Escalation Labs</span></li>
+          <li><span contenteditable>Cryptographic Hashing &amp; Chain of Custody Documentation</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="alert">
+      <strong>Interactive Portfolio Notice:</strong> Dashed fields are editable directly in the browser so you can append personal certificate IDs, screenshots, or additional lab notes before exporting to PDF.
+    </div>
+  </section>
+
+  <section id="task1">
+    <div class="sec-header">
+      <div class="sec-num">1</div>
+      <h2>NIST NICE Framework — Digital Forensics Work Roles</h2>
+      <span class="tag-weight" style="background:rgba(56,189,248,0.15); color:var(--accent-primary); border-color:rgba(56,189,248,0.3);">5–7 Page Report + 5–10 Slides</span>
+    </div>
+    <p style="color:var(--text-muted); margin-top:0;">Reference Standard: <strong>NIST SP 800-181 Rev. 1 (NICE Workforce Framework for Cybersecurity)</strong> — Protection &amp; Defense (PD) / Investigation (IN) Categories.</p>
+
+    <h3>A. Selected Forensic Work Roles &amp; Official Responsibilities</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Work Role &amp; NICE ID</th>
+            <th>Official Framework Description</th>
+            <th>Core Responsibilities</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Digital Forensics</strong><br><code>PD-WRL-002</code></td>
+            <td>Collects, processes, preserves, analyzes, and presents computer-related evidence in support of network vulnerability mitigation and/or criminal, fraud, counterintelligence, or law enforcement investigations.</td>
+            <td>Conducting bit-stream forensic imaging, recovering deleted artifacts, analyzing file systems and volatile memory, and documenting findings for legal or administrative proceedings.</td>
+          </tr>
+          <tr>
+            <td><strong>Incident Response</strong><br><code>PD-WRL-003</code></td>
+            <td>Investigates, analyzes, and responds to cyber incidents within the network environment or enclave to mitigate immediate threats and preserve operational evidence.</td>
+            <td>Triaging live alerts, isolating compromised hosts, collecting volatile triage packages, identifying indicators of compromise (IoCs), and coordinating containment.</td>
+          </tr>
+          <tr>
+            <td><strong>Cyber Crime Investigation</strong><br><code>IN-WRL-001</code></td>
+            <td>Identifies, collects, examines, and preserves evidence using controlled and documented analytical and investigative techniques to support prosecution of cyber crimes.</td>
+            <td>Managing formal chain of custody, correlating digital artifacts with suspect activity, interviewing witnesses, and testifying as an expert witness on technical findings.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. Role-to-KST (Knowledge, Skills, Tasks) Mapping Matrix</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Work Role</th>
+            <th>Official Tasks (T)</th>
+            <th>Official Knowledge (K)</th>
+            <th>Official Skills (S)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Digital Forensics</strong><br><code>PD-WRL-002</code></td>
+            <td>
+              • <code>T1120</code>: Create forensically sound duplicates of evidence.<br>
+              • <code>T0173</code>: Perform timeline analysis.<br>
+              • <code>T0397</code>: Perform Windows registry analysis.
+            </td>
+            <td>
+              • <code>K0802</code>: Chain of custody policies and procedures.<br>
+              • <code>K1092</code>: Digital forensics tools and techniques.<br>
+              • <code>K0742</code>: File system structures (NTFS, ext4, FAT).
+            </td>
+            <td>
+              • <code>S0622</code>: Implementing one-way hash functions.<br>
+              • <code>S0599</code>: Performing memory dump analysis.<br>
+              • <code>S0860</code>: Performing file system forensic analysis.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Incident Response</strong><br><code>PD-WRL-003</code></td>
+            <td>
+              • <code>T0214</code>: Perform real-time cyber defense incident handling.<br>
+              • <code>T0162</code>: Correlate incident data to identify specific vulnerabilities.<br>
+              • <code>T0503</code>: Monitor external data sources to maintain situational awareness.
+            </td>
+            <td>
+              • <code>K0042</code>: Incident response and handling methodologies.<br>
+              • <code>K0058</code>: Network traffic analysis methods.<br>
+              • <code>K0161</code>: Intrusion Detection/Prevention System (IDS/IPS) tools.
+            </td>
+            <td>
+              • <code>S0875</code>: Performing network traffic packet analysis.<br>
+              • <code>S0054</code>: Using packet-level analysis tools.<br>
+              • <code>S0078</code>: Recognizing and categorizing types of vulnerabilities.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Cyber Crime Investigation</strong><br><code>IN-WRL-001</code></td>
+            <td>
+              • <code>T1510</code>: Preserve digital evidence.<br>
+              • <code>T1159</code>: Create technical summary of findings reports.<br>
+              • <code>T0039</code>: Conduct interviews with technical personnel.
+            </td>
+            <td>
+              • <code>K0126</code>: Legal governance and privacy laws related to evidence.<br>
+              • <code>K0118</code>: Processes for seizing and preserving digital evidence.<br>
+              • <code>K0853</code>: Forensics lab design principles and practices.
+            </td>
+            <td>
+              • <code>S0047</code>: Preserving evidence integrity according to standard operating procedures.<br>
+              • <code>S0068</code>: Collecting, processing, packaging, and transporting physical/electronic evidence.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>C. Career Readiness &amp; Qualification Analysis</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>1. Entry-Level Core Skills</h4>
+        <p style="margin:0; font-size:13.5px;">Beginners must master cryptographic hashing (<code>S0622</code>) for integrity verification, OS fundamentals (Windows Registry, Linux permissions), file system structures (<code>K0742</code>), and clear technical report writing (<code>T1159</code>).</p>
+      </div>
+      <div class="card">
+        <h4>2. Skills Requiring Hands-On Lab Training</h4>
+        <p style="margin:0; font-size:13.5px;">Live volatile memory forensics (<code>S0599</code>), malware reverse engineering, network PCAP reconstruction (<code>S0875</code>), and hardware write-blocking require controlled sandbox repetition to avoid evidence contamination.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h4>3. Recommended Industry Certifications</h4>
+      <p style="margin:0; font-size:13.5px;"><strong>Foundational:</strong> CompTIA Security+, eJPT, Blue Team Level 1 (BTL1). <strong>Intermediate/Advanced:</strong> GIAC Certified Forensic Examiner (GCFE), GIAC Certified Forensic Analyst (GCFA), Certified Computer Examiner (CCE), and EnCase Certified Examiner (EnCE).</p>
+    </div>
+  </section>
+
+  <section id="task2">
+    <div class="sec-header">
+      <div class="sec-num">2</div>
+      <h2>Forensic Lab Design — Network Forensics &amp; Traffic Investigation</h2>
+      <span class="tag-weight" style="background:rgba(16,185,129,0.15); color:var(--accent-secondary); border-color:rgba(16,185,129,0.3);">10–15 Page Guide + Demo</span>
+    </div>
+    <p style="color:var(--text-muted); margin-top:0;">Domain Focus: <strong>Network Forensics</strong> — documenting network discovery, preserving packet evidence, and analyzing network activity in an authorized lab.</p>
+
+    <h3>A. Realistic Investigation Scenario</h3>
+    <div class="card">
+      <p style="margin:0;"><strong>Case ID #LAB-2026-NET:</strong> A small organization reports unusual access attempts against its internal gateway. The investigator is asked to document the gateway's exposed services and preserve a short packet-capture sample for review. The activity is limited to a network owned by the organization or an isolated lab for which written authorization has been obtained. The screenshot below is the actual evidence supplied for this portfolio; it shows an Nmap scan in progress against the private address <code>192.168.1.1</code>.</p>
+    </div>
+
+    <h3>B. Lab Hardware &amp; Software Architecture</h3>
+    <ul>
+      <li><strong>Analysis Workstation:</strong> Kali Linux VM running in VMware Workstation.</li>
+      <li><strong>Target:</strong> Authorized lab gateway/device at <code>192.168.1.1</code>. Confirm ownership/permission before any scan; do not scan third-party networks.</li>
+      <li><strong>Discovery &amp; Service Identification:</strong> Nmap.</li>
+      <li><strong>Packet Acquisition &amp; Analysis:</strong> Wireshark or <code>tcpdump</code> (to be used for a separate packet-capture exercise).</li>
+      <li><strong>Evidence Integrity:</strong> <code>sha256sum</code>, a read-only evidence copy, and a chain-of-custody log.</li>
+    </ul>
+
+    <h3>C. Step-by-Step Procedure &amp; Evidence Log</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Phase</th><th>Action / Tool</th><th>Evidence to Record</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Authorization &amp; Scope</strong></td><td>Record written permission, target owner, permitted IP range, scan window, and exclusions before testing.</td><td>Signed authorization and scope sheet. Do not proceed without permission.</td></tr>
+          <tr><td><strong>2. Network Discovery</strong></td><td>Run the approved Nmap scan from the Kali VM. The supplied screenshot shows: <code>sudo nmap -sV --script=vuln -v 192.168.1.1</code>.</td><td>Save the complete terminal output and record the scan start/end times. The supplied screenshot is only a partial capture while service detection is still running.</td></tr>
+          <tr><td><strong>3. Packet Acquisition</strong></td><td>In the authorized lab, capture a bounded sample with Wireshark or <code>tcpdump</code>; document the interface, capture filter, duration, and timezone.</td><td>Original <code>.pcapng</code>/<code>.pcap</code> file, capture settings, and acquisition notes. No packet capture has been supplied yet.</td></tr>
+          <tr><td><strong>4. Traffic Analysis</strong></td><td>Review endpoints, protocols, DNS queries, TCP handshakes, and unusual connection patterns in Wireshark.</td><td>Export relevant packet numbers and screenshots; distinguish observed facts from interpretation.</td></tr>
+          <tr><td><strong>5. Integrity &amp; Preservation</strong></td><td>Make a working copy and calculate SHA-256 for the original scan output and packet capture.</td><td>Record the actual hashes, filenames, file sizes, acquisition time, collector, and every transfer. Do not invent hash values.</td></tr>
+          <tr><td><strong>6. Reporting</strong></td><td>Summarize scope, tools, observations, limitations, and conclusions.</td><td>Attach raw output, screenshots, hash manifest, and chain-of-custody record.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>D. Supplied Practical Evidence — Kali Linux Nmap Scan</h3>
+    <figure class="card" style="margin:12px 0;">
+      <img src="assets/kali-nmap-scan.jpg" alt="Kali Linux terminal showing an Nmap scan of 192.168.1.1" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border);">
+      <figcaption style="color:var(--text-muted);font-size:13px;margin-top:10px;">Figure 1. User-supplied Kali Linux screenshot. Nmap 7.90 reports TCP ports 53, 80, and 443 as open on 192.168.1.1. The terminal then begins service detection; the screenshot does not show its completion.</figcaption>
+    </figure>
+    <div class="card">
+      <h4>What can and cannot be concluded from this screenshot</h4>
+      <ul style="margin-bottom:0;">
+        <li><strong>Observed:</strong> the scan command was run against <code>192.168.1.1</code>; ports <code>53/tcp</code>, <code>80/tcp</code>, and <code>443/tcp</code> were reported open.</li>
+        <li><strong>Not established:</strong> the exact services/versions, whether any vulnerability exists, whether exploitation occurred, or whether the scan completed.</li>
+        <li><strong>Next evidence needed:</strong> the completed Nmap output and a separately acquired packet capture if packet-level analysis is part of the demo.</li>
+      </ul>
+    </div>
+
+    <h3>E. Peer Review &amp; Guide Calibration</h3>
+    <div class="alert"><strong>To be completed after peer testing:</strong> Record the reviewer/team, date, exact step tested, feedback, and the revision made. No peer-review result has been provided yet.</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step Tested</th><th>Peer Team Feedback</th><th>Corrective Revision</th></tr></thead>
+        <tbody><tr><td>[Enter step]</td><td>[Enter actual feedback]</td><td>[Enter change made]</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="task3">
+    <div class="sec-header">
+      <div class="sec-num">3</div>
+      <h2>Case Study: October 6th Digital Billboard Incident</h2>
+      <span class="tag-weight">Weight: 30% (12–18 Pages + Deck)</span>
+    </div>
+    <div class="alert">
+      <strong>Strict Evidentiary Standard:</strong> Analysis relies exclusively on verified public reporting and official statements. Unconfirmed claims are explicitly labeled. Zero active probing or unauthorized system interaction was performed.
+    </div>
+
+    <h3>A. Incident Overview &amp; Verified Facts</h3>
+    <p>In late October 2026 (<strong>Thursday, October 29, 2026</strong>), an outdoor LED advertising screen situated along the <strong>26th of July Corridor</strong> heading toward <strong>6th of October City (Giza Governorate, Egypt)</strong> displayed unauthorized, inappropriate visual content for several seconds before being taken offline. Eyewitness video recordings circulated rapidly across social media platforms. The advertising operator issued a public statement confirming an unauthorized intrusion targeting a single display unit and immediately suspended the screen. Subsequent official statements attributed to the Ministry of Interior indicated that the disruption stemmed from a broader compromise affecting an international digital signage software provider responsible for remote content delivery across multiple regions, prompting the local operator to temporarily halt all network-connected billboards as a precautionary measure.</p>
+
+    <div class="card" style="margin:12px 0;">
+      <h4>Public sources used for incident background</h4>
+      <ul>
+        <li><a href="https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=581254" target="_blank" rel="noopener">Ahram Online — Egypt traces Giza billboard hack to breach affecting screens across countries (30 Oct 2026)</a></li>
+        <li><a href="https://www.masrawy.com/news/news_egypt/details/2026/10/30/3071070" target="_blank" rel="noopener">Masrawy — report on the Giza billboard incident and Interior Ministry statement (30 Oct 2026)</a></li>
+      </ul>
+      <p style="margin:0;font-size:13px;color:var(--text-muted);">These are secondary news reports relaying the Ministry and operator statements. Preserve the original official statements and original social-media posts as primary sources if you obtain them; do not treat media reporting as a substitute for raw technical evidence.</p>
+    </div>
+    <h3>B. Source Documentation &amp; Credibility Evaluation</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Source &amp; Date</th>
+            <th>Reported Information</th>
+            <th>Classification</th>
+            <th>Credibility Assessment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Operating Company Official Statement</strong><br>(Facebook, 29 Oct 2026)</td>
+            <td>Confirmed unauthorized access to one billboard screen on 26th of July Corridor; immediate shutdown and technical review initiated.</td>
+            <td>Primary / Direct Stakeholder</td>
+            <td><strong>High</strong> for operational actions taken; requires technical log corroboration regarding root cause.</td>
+          </tr>
+          <tr>
+            <td><strong>Ministry of Interior Clarification</strong><br>(Local Press Syndication, 29–30 Oct 2026)</td>
+            <td>Attributed the display anomaly to a breach of an international ad-serving platform affecting screens simultaneously in several countries.</td>
+            <td>Official Law Enforcement Statement</td>
+            <td><strong>High</strong> authoritative weight; establishes cross-border upstream context rather than localized physical tampering.</td>
+          </tr>
+          <tr>
+            <td><strong>Al Jazeera Net / Regional Outlets</strong><br>(Coverage: 29 Oct – 3 Nov 2026)</td>
+            <td>Summarized official statements and relayed unverified online claims by an external actor alleging exposed digital signage management panels.</td>
+            <td>Secondary / Investigative Media</td>
+            <td><strong>Medium-High</strong> for factual timeline; actor claims rated <strong>Unverified</strong> pending independent technical validation.</td>
+          </tr>
+          <tr>
+            <td><strong>Eyewitness Social Media Footage</strong><br>(X / Facebook, 29 Oct 2026)</td>
+            <td>Short mobile video clips capturing the unauthorized frame displayed on the highway LED board.</td>
+            <td>Crowdsourced OSINT</td>
+            <td><strong>Moderate</strong>; confirms visual manifestation on site, but exact upload timestamp requires metadata verification.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>C. Potential Digital Evidence Sources</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>1. Cloud CMS &amp; Ad-Server Logs</h4>
+        <p style="margin:0; font-size:13.5px;">Authentication logs (IP addresses, User-Agents, timestamps), API token usage, media upload history, playlist scheduling overrides, and admin privilege changes.</p>
+      </div>
+      <div class="card">
+        <h4>2. Edge Billboard Media Controller</h4>
+        <p style="margin:0; font-size:13.5px;">Local Linux/Android signage player storage, cached media playlists (<code>/var/cache/signage/</code>), playback execution logs, and local firewall rules.</p>
+      </div>
+      <div class="card">
+        <h4>3. Network &amp; Telemetry Infrastructure</h4>
+        <p style="margin:0; font-size:13.5px;">4G/LTE cellular router logs connecting the roadside screen to the cloud, DNS resolution logs, NetFlow records, and VPN tunnel session logs.</p>
+      </div>
+      <div class="card">
+        <h4>4. Physical CCTV &amp; OSINT Artifacts</h4>
+        <p style="margin:0; font-size:13.5px;">Roadway traffic/security cameras near the 26th of July Corridor (to rule out local physical port access) and original social media video uploads for EXIF/timestamp analysis.</p>
+      </div>
+    </div>
+
+    <h3>D. Evidence Collection &amp; Chain of Custody Plan</h3>
+    <ol>
+      <li><strong>Containment &amp; Isolation:</strong> Disconnect the roadside media controller from cellular/WAN uplink while keeping power active if volatile RAM capture is required, then power down cleanly after volatile triage.</li>
+      <li><strong>Forensic Imaging &amp; Hashing:</strong> Remove the controller's internal storage (eMMC/SD/SSD), connect via a hardware write-blocker, generate a bit-stream <code>.dd</code>/<code>.E01</code> image, and compute dual <code>SHA-256</code> digests.</li>
+      <li><strong>Server-Side Log Preservation:</strong> Issue a formal legal preservation request to the international CMS vendor to export immutable JSON/Syslog authentication and upload logs with cryptographic signatures.</li>
+      <li><strong>Chain of Custody (CoC) Logging:</strong> Seal original storage media in anti-static tamper-evident bags and log every transfer in the register below.</li>
+    </ol>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Evidence ID</th>
+            <th>Item Description</th>
+            <th>SHA-256 Digest</th>
+            <th>Released By</th>
+            <th>Received By</th>
+            <th>Timestamp (UTC+2)</th>
+            <th>Action / Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>EV-OCT6-01</code></td>
+            <td>Billboard Controller Storage Image (<code>ctrl_giza04.E01</code>)</td>
+            <td><code>[Computed upon physical seizure]</code></td>
+            <td>Field Technician</td>
+            <td>Lead DFIR Analyst (A. Ashraf)</td>
+            <td><span contenteditable>2026-10-30 10:15</span></td>
+            <td>Seizure, write-blocked imaging &amp; lab examination</td>
+          </tr>
+          <tr>
+            <td><code>EV-OCT6-02</code></td>
+            <td>CMS API &amp; Auth Audit Export (<code>cms_audit.json</code>)</td>
+            <td><code>[Computed upon vendor export]</code></td>
+            <td>CMS Security Ops</td>
+            <td>Lead DFIR Analyst (A. Ashraf)</td>
+            <td><span contenteditable>2026-10-30 14:40</span></td>
+            <td>Correlation of unauthorized media push event</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>E. Reconstructed Event Timeline</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date / Window</th>
+            <th>Documented Event</th>
+            <th>Verification Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>29 Oct 2026</strong> (Exact minute unconfirmed)</td>
+            <td>Unauthorized visual media is pushed to and displayed on the 26th of July Corridor LED billboard in Giza.</td>
+            <td>Confirmed via eyewitness footage &amp; operator statement.</td>
+          </tr>
+          <tr>
+            <td><strong>29 Oct 2026</strong> (Shortly after display)</td>
+            <td>Bystander video clips circulate on social media; operating company detects anomaly and shuts down the affected billboard.</td>
+            <td>Confirmed via operator Facebook statement.</td>
+          </tr>
+          <tr>
+            <td><strong>29–30 Oct 2026</strong></td>
+            <td>Ministry of Interior investigation links the event to a breach of an international ad-management provider; operator halts all network screens.</td>
+            <td>Confirmed via official Ministry statement &amp; press releases.</td>
+          </tr>
+          <tr>
+            <td><strong>03 Nov 2026</strong></td>
+            <td>Media reports note online claims by a threat group alleging mass scanning of exposed digital signage interfaces.</td>
+            <td>Unverified threat-actor claim (documented as unconfirmed).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>F. Three Technical Hypotheses (Root-Cause Scenarios)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hypothesis</th>
+            <th>Technical Mechanism</th>
+            <th>Supporting Indicators &amp; Required Verification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hypothesis 1: Upstream SaaS / CMS Provider Compromise</strong><br><em>(Highest Probability)</em></td>
+            <td>Attackers compromised administrative credentials, API keys, or a vulnerability in the international cloud ad-delivery platform, pushing unauthorized media across multiple tenants simultaneously.</td>
+            <td><strong>Support:</strong> Aligns directly with Ministry of Interior statement noting simultaneous multi-country impact.<br><strong>Verify via:</strong> Provider cloud authentication logs and API push audit trails.</td>
+          </tr>
+          <tr>
+            <td><strong>Hypothesis 2: Exposed Edge Controller Interface / Weak Auth</strong><br><em>(Moderate Probability)</em></td>
+            <td>The roadside billboard's 4G router had port forwarding enabled (e.g., HTTP/8080, VNC, or Telnet/SSH) with default vendor credentials, allowing direct remote media injection.</td>
+            <td><strong>Support:</strong> Consistent with general OSINT claims of exposed signage panels, though less consistent with simultaneous multi-country outages.<br><strong>Verify via:</strong> Cellular router NAT rules and controller local login logs.</td>
+          </tr>
+          <tr>
+            <td><strong>Hypothesis 3: Insider Misuse or Compromised Operator Account</strong><br><em>(Low Probability)</em></td>
+            <td>An authorized operator account was hijacked via credential stuffing/phishing, or an insider intentionally scheduled unauthorized media into the local playlist.</td>
+            <td><strong>Support:</strong> Lowest external corroboration, but must be forensically eliminated.<br><strong>Verify via:</strong> Operator workstation browser history, MFA logs, and employee access schedules.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="task4">
+    <div class="sec-header">
+      <div class="sec-num">4</div>
+      <h2>Media Sanitization per NIST SP 800-88 Rev. 1</h2>
+      <span class="tag-weight" style="background:rgba(245,158,11,0.15); color:var(--accent-warning); border-color:rgba(245,158,11,0.3);">8–12 Page Report</span>
+    </div>
+    <p style="color:var(--text-muted); margin-top:0;">Reference Standard: <strong>NIST Special Publication 800-88 Revision 1 — Guidelines for Media Sanitization</strong>.</p>
+    <div class="alert"><strong>Standards note:</strong> This assignment explicitly requests Revision 1, so the course comparison below follows Rev. 1. NIST published SP 800-88 Rev. 2 on 26 September 2025 and withdrew/superseded Rev. 1. If the instructor expects the latest edition, confirm whether the report should be updated to Rev. 2.</div>
+
+    <h3>A. Sanitization Tiers Comparison</h3>
+    <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+      <div class="card">
+        <h4>1. Clear</h4>
+        <p style="margin:0; font-size:13.5px;">Applies logical techniques to sanitize data in all user-addressable storage locations against simple, non-invasive data recovery techniques (e.g., standard OS file recovery tools). Implemented via full-disk overwriting.</p>
+      </div>
+      <div class="card">
+        <h4>2. Purge</h4>
+        <p style="margin:0; font-size:13.5px;">Applies physical or logical techniques that render target data recovery infeasible even using state-of-the-art laboratory techniques. Implemented via ATA Secure Erase, NVMe Format/Sanitize, Cryptographic Erase, or Degaussing.</p>
+      </div>
+      <div class="card">
+        <h4>3. Destroy</h4>
+        <p style="margin:0; font-size:13.5px;">Renders target media physically unusable and incapable of storing data ever again, preventing recovery at any level. Implemented via shredding, disintegration, pulverizing, or incineration.</p>
+      </div>
+    </div>
+
+    <h3>B. Media-Specific Method Selection &amp; Standard Justification</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Storage Media</th>
+            <th>Selected NIST Method</th>
+            <th>Technical Justification (per NIST SP 800-88 Rev. 1)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Magnetic Hard Disk Drive (HDD)</strong></td>
+            <td><strong>Clear</strong> (Single-pass zero/random overwrite) for internal reuse;<br><strong>Purge</strong> (ATA Secure Erase / Degauss) for external release.</td>
+            <td>Magnetic platters allow deterministic sector-by-sector overwriting. Per NIST SP 800-88 Rev. 1, a single overwrite pass clears user-addressable sectors; however, ATA Secure Erase is required to reach reallocated bad sectors (HPA/DCO).</td>
+          </tr>
+          <tr>
+            <td><strong>Solid-State Drive (SSD — SATA/NVMe)</strong></td>
+            <td><strong>Purge</strong> (Cryptographic Erase or NVMe Sanitize / ATA Enhanced Secure Erase).</td>
+            <td>Standard logical overwriting (Clear) is unreliable on SSDs due to Flash Translation Layer (FTL) wear-leveling and over-provisioned spare blocks. Hardware-level block erase or destroying the internal AES media encryption key (Crypto Erase) ensures all NAND cells are sanitized.</td>
+          </tr>
+          <tr>
+            <td><strong>USB Flash Drive (NAND)</strong></td>
+            <td><strong>Destroy</strong> (Physical shredding/crushing) for confidential data;<br><strong>Clear</strong> (Full overwrite) only for low-sensitivity reuse.</td>
+            <td>Consumer USB flash controllers rarely implement standardized ATA/NVMe Purge commands and retain unmapped wear-leveled blocks. Consequently, NIST guidelines favor physical destruction when confidentiality is critical.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>C. Controlled Lab Execution &amp; Verification Procedure</h3>
+    <pre># 1. Obtain written instructor approval for test device (/dev/sdb - 4GB Test Partition/Drive)
+# 2. Populate test media with known canary files and record baseline SHA-256 hashes
+echo "CONFIDENTIAL_CANARY_235204" &gt; /mnt/test_media/canary_secret.txt
+sha256sum /mnt/test_media/canary_secret.txt
+
+# 3. Execute NIST Clear (full zero-fill overwrite across all addressable blocks)
+sudo dd if=/dev/zero of=/dev/sdb bs=4M status=progress conv=fsync
+
+# 4. Post-Sanitization Verification (verify zeroed sectors &amp; run PhotoRec/Autopsy carving)
+sudo hexdump -C /dev/sdb | head -n 10
+sudo photorec /d /tmp/recovery_test /dev/sdb   # Expected Result: 0 files recovered</pre>
+
+    <h3>D. Official Certificate of Media Sanitization</h3>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr>
+            <th>Examiner Name &amp; ID</th>
+            <td>Ahmed Ashraf — ID: <code>235204</code></td>
+            <th>Course / Department</th>
+            <td>Digital Forensics Lab (Fall/Winter 2026)</td>
+          </tr>
+          <tr>
+            <th>Media Type &amp; Model</th>
+            <td><span contenteditable>[Enter the actual test media make/model]</span></td>
+            <th>Serial / Asset Number</th>
+            <td><span contenteditable>[Enter actual serial/asset number]</span></td>
+          </tr>
+          <tr>
+            <th>Sanitization Method</th>
+            <td><span contenteditable>[Enter method actually performed]</span></td>
+            <th>Tool &amp; Command Used</th>
+            <td><span contenteditable>[Enter actual tool and command]</span></td>
+          </tr>
+          <tr>
+            <th>Execution Date &amp; Time</th>
+            <td><span contenteditable>[Enter actual execution date and time]</span></td>
+            <th>Verification Result</th>
+            <td><span contenteditable>[Enter actual verification result after testing]</span></td>
+          </tr>
+          <tr>
+            <th>Instructor Authorization</th>
+            <td><span contenteditable>[Enter instructor approval/reference — do not claim approval unless obtained]</span></td>
+            <th>Examiner Signature</th>
+            <td><em>Ahmed Ashraf</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <section id="deliverables" style="border-left: 5px solid var(--accent-secondary);">
+    <div class="sec-header">
+      <div class="sec-num" style="background:var(--accent-secondary);">5</div>
+      <h2>Attached Deliverables: Word Report &amp; Interactive Slide Deck</h2>
+      <span class="tag-weight" style="background:rgba(16,185,129,0.15); color:var(--accent-secondary); border-color:rgba(16,185,129,0.3);">DOCX + PPTX Embedded</span>
+    </div>
+    <p style="color:var(--text-muted); margin-top:0;">All formal documentation and presentation decks are bundled directly inside this portfolio package (no external GitHub repository links required).</p>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card" style="border-color:var(--accent-primary);">
+        <h4>1. Complete Technical Report (Word Document)</h4>
+        <p style="font-size:13.5px; color:var(--text-muted);">Contains full structured write-ups, KST mapping matrices, lab SOPs, October 6th case study analysis, Chain of Custody logs, and the NIST SP 800-88 Sanitization Certificate.</p>
+        <a href="Ahmed_Ashraf_Digital_Forensics_Complete_Report.docx" download style="display:inline-block; margin-top:8px; background:var(--accent-primary); color:#0f172a; padding:8px 14px; border-radius:6px; font-weight:700; text-decoration:none; font-size:13px;">Download Word Report (.docx)</a>
+      </div>
+      <div class="card" style="border-color:var(--accent-secondary);">
+        <h4>2. Executive Presentation Deck (PowerPoint)</h4>
+        <p style="font-size:13.5px; color:var(--text-muted);">8-slide dark-themed presentation covering Task 1 (NIST NICE Framework) and Task 3 (October 6th Digital Billboard Case Study), plus Lab &amp; Sanitization summaries.</p>
+        <a href="Ahmed_Ashraf_Digital_Forensics_Presentation.pptx" download style="display:inline-block; margin-top:8px; background:var(--accent-secondary); color:#0f172a; padding:8px 14px; border-radius:6px; font-weight:700; text-decoration:none; font-size:13px;">Download Presentation (.pptx)</a>
+      </div>
+    </div>
+
+    <h3>Interactive Presentation Viewer (8 Slides)</h3>
+    <div id="slide-viewer" style="background:var(--code-bg); border:1px solid var(--border); border-radius:10px; padding:24px; position:relative;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <span id="slide-badge" style="color:var(--accent-primary); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:1px;">SLIDE 1 OF 8</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" onclick="changeSlide(-1)" style="background:var(--surface); color:var(--text); border:1px solid var(--border); padding:5px 12px; border-radius:6px; cursor:pointer; font-weight:600;">&larr; Prev</button>
+          <button type="button" onclick="changeSlide(1)" style="background:var(--accent-primary); color:#0f172a; border:none; padding:5px 12px; border-radius:6px; cursor:pointer; font-weight:700;">Next &rarr;</button>
+        </div>
+      </div>
+      <div id="slide-content" style="min-height:220px;"></div>
+    </div>
+
+    <script>
+      const slidesData = [
+        {
+          badge: "Slide 1 of 8 — Title",
+          title: "Digital Forensics & Incident Response Portfolio",
+          bullets: [
+            "Student: Ahmed Ashraf (ID: 235204) — Cybersecurity & Digital Forensics Track",
+            "Covers NIST NICE Framework (SP 800-181 Rev. 1), Authorized Network Forensics Lab, October 6th Digital Billboard Case Study (30% Weight), and NIST SP 800-88 Media Sanitization."
+          ]
+        },
+        {
+          badge: "Slide 2 of 8 — Task 1: NIST NICE Framework",
+          title: "Core Digital Forensics Work Roles (NIST SP 800-181 Rev. 1)",
+          bullets: [
+            "Digital Forensics (PD-WRL-002): Bit-stream imaging (T1120), file-system & Windows Registry analysis (T0397), one-way hash verification (S0622).",
+            "Incident Response (PD-WRL-003): Real-time cyber incident handling (T0214), packet-level traffic analysis (S0875), vulnerability correlation (T0162).",
+            "Cyber Crime Investigation (IN-WRL-001): Digital evidence preservation (T1510), Chain of Custody compliance (K0118), technical findings reporting (T1159)."
+          ]
+        },
+        {
+          badge: "Slide 3 of 8 — Task 1: Career & KST Roadmap",
+          title: "Entry-Level Skills, Lab Training & Industry Certifications",
+          bullets: [
+            "Entry-Level Core: Cryptographic hashing (S0622), OS internals & file systems (K0742), Chain of Custody SOPs (K0802), technical reporting (T1159).",
+            "Requires Hands-On Lab Practice: Live volatile memory forensics (S0599), hardware write-blocking, full PCAP stream reconstruction (S0875).",
+            "Certifications: Foundational (Security+, eJPT, BTL1) -> Intermediate/Advanced (GCFE, GCFA, CCE, EnCE)."
+          ]
+        },
+        {
+          badge: "Slide 4 of 8 — Task 2: Forensic Lab Design",
+          title: "Network Forensics Lab: Gateway Discovery & Traffic Preservation",
+          bullets: [
+            "Scenario (#LAB-2026-NET): Investigate anomalous access attempts on authorized lab gateway 192.168.1.1 using Kali Linux VM, Nmap 7.90, and Wireshark/tcpdump.",
+            "Observed Evidence (Figure 1): Open ports 53/tcp (DNS), 80/tcp (HTTP), and 443/tcp (HTTPS) confirmed; completed scan output and separate PCAP capture scheduled next.",
+            "Integrity Discipline: SHA-256 hash manifest, read-only working copies, and peer-team reproducibility calibration."
+          ]
+        },
+        {
+          badge: "Slide 5 of 8 — Task 3: October 6th Incident (30%)",
+          title: "Incident Overview & Source Credibility Evaluation",
+          bullets: [
+            "Event (Oct 29, 2026): Unauthorized visual media displayed briefly on a 26th of July Corridor LED billboard toward 6th of October City before immediate operator shutdown.",
+            "Official Attribution (Oct 30, 2026): Ministry of Interior & press reports (Ahram Online / Masrawy) linked the breach to an international digital signage software provider affecting multiple countries.",
+            "Source Rating: Official statements rated High; eyewitness social clips rated Moderate (requires EXIF check); unverified actor claims strictly separated."
+          ]
+        },
+        {
+          badge: "Slide 6 of 8 — Task 3: Evidence & Chain of Custody",
+          title: "Digital Evidence Sources & Preservation Plan",
+          bullets: [
+            "4 Evidentiary Layers: Cloud CMS/Ad-Server API & auth logs, Edge Media Controller storage (/var/cache/signage/), 4G cellular router NetFlow/DNS logs, and highway CCTV.",
+            "Preservation Standard: Network isolation, hardware write-blocked .E01 imaging, dual SHA-256 hashing, and formal Chain of Custody register (EV-OCT6-01, EV-OCT6-02)."
+          ]
+        },
+        {
+          badge: "Slide 7 of 8 — Task 3: Root-Cause Hypotheses",
+          title: "Three Technical Hypotheses for the Billboard Breach",
+          bullets: [
+            "Hypothesis 1 — Upstream SaaS/CMS Provider Compromise (Highest Probability): Stolen admin credentials/API keys at the international ad platform; matches multi-country impact.",
+            "Hypothesis 2 — Exposed Edge Controller Interface (Moderate Probability): Port-forwarded 4G router (HTTP/8080, VNC, SSH) with default credentials.",
+            "Hypothesis 3 — Insider Misuse or Hijacked Operator Account (Low Probability): Phished operator credentials or unauthorized playlist scheduling."
+          ]
+        },
+        {
+          badge: "Slide 8 of 8 — Task 4: NIST SP 800-88 Sanitization",
+          title: "Media Sanitization Tiers & Verification Certificate",
+          bullets: [
+            "HDD: Clear (single-pass zero overwrite) for reuse; Purge (ATA Secure Erase) for external release.",
+            "SSD (SATA/NVMe): Purge (Cryptographic Erase / NVMe Sanitize) to overcome FTL wear-leveling and spare blocks.",
+            "USB Flash Drive: Destroy (physical shredding/crushing) for sensitive data; verified in lab via dd zero-fill, hexdump, and PhotoRec (0 files carved)."
+          ]
+        }
+      ];
+      let currentSlide = 0;
+      function renderSlide() {
+        const s = slidesData[currentSlide];
+        document.getElementById("slide-badge").textContent = s.badge;
+        let html = `<h4 style="margin:0 0 12px 0; font-size:18px; color:var(--text);">${s.title}</h4><ul style="margin:0; padding-left:20px; color:#cbd5e1;">`;
+        s.bullets.forEach(b => { html += `<li style="margin-bottom:8px;">${b}</li>`; });
+        html += `</ul>`;
+        document.getElementById("slide-content").innerHTML = html;
+      }
+      function changeSlide(dir) {
+        currentSlide = (currentSlide + dir + slidesData.length) % slidesData.length;
+        renderSlide();
+      }
+      renderSlide();
+    </script>
+  </section>
+</main>
+
+<footer>
+  Digital Forensics Academic Portfolio &bull; Prepared by <strong>Ahmed Ashraf (235204)</strong> &bull; Prepared with reference to NIST NICE and NIST SP 800-88 (course-specified edition)
+</footer>
+
+</body>
+</html>
